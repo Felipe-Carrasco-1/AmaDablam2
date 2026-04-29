@@ -1,0 +1,151 @@
+<!-- ============================
+     NAVBAR (Shared Style)
+============================= -->
+<nav class="navbar">
+  <div class="navbar-brand" style="cursor: pointer;" (click)="goToHome()">Ama Dablam</div>
+
+  <button class="hamburger-btn" (click)="toggleMenu()">☰</button>
+
+  <ul class="navbar-links" [class.open]="isMenuOpen">
+    <li><a routerLink="/" class="nav-link">EL ORIGEN</a></li>
+    <li><a routerLink="/nuestro-grano" class="nav-link">NUESTRO GRANO</a></li>
+    <li><a routerLink="/tienda" class="nav-link active">TIENDA</a></li>
+    <li><a routerLink="/contacto" class="nav-link">CONTACTO</a></li>
+  </ul>
+
+  <button class="btn-login-nav" id="btn-ir-login" (click)="goToLogin()">
+    <span class="login-icon">&#9673;</span>
+    {{ isLoggedIn ? usuarioNombre : 'Iniciar Sesión' }}
+  </button>
+</nav>
+
+<!-- ============================
+     HEADER & BÚSQUEDA
+============================= -->
+<header class="tienda-header">
+  <h1 class="page-title">Nuestra <span class="accent">Colección</span></h1>
+  <p class="subtitle">Selección artesanal de granos y sabores para tu día</p>
+  
+  <div class="search-container">
+    <span class="search-icon">🔍</span>
+    <input 
+      type="text" 
+      class="search-input" 
+      placeholder="¿Qué café te apetece hoy? (ej: Capuchino, Moka, Croissant...)"
+      [(ngModel)]="busqueda"
+      (input)="filtrarProductos()"
+    >
+  </div>
+</header>
+
+<!-- ============================
+     SELECTOR DE SUCURSAL
+============================= -->
+<section class="sucursal-selector-section">
+  <div class="selector-card">
+    <p class="selector-label">📍 Selecciona tu tienda actual para ver disponibilidad:</p>
+    <div class="sucursal-options">
+      @for (s of sucursales; track s.id) {
+        <button 
+          class="btn-sucursal" 
+          [class.active]="sucursalSeleccionada === s.id"
+          (click)="sucursalSeleccionada = s.id; onSucursalChange()">
+          {{ s.nombre }}
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     CATÁLOGO DE PRODUCTOS
+============================= -->
+<section class="catalogo-section">
+  @if (!sucursalSeleccionada) {
+    <div class="empty-state">
+      <div class="empty-icon">🏪</div>
+      <h2>Selecciona una sucursal</h2>
+      <p>Debes elegir una sucursal arriba para ver los productos disponibles hoy.</p>
+    </div>
+  } @else {
+    @if (productosFiltrados.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">☕</div>
+        <h2>No hay resultados</h2>
+        <p>No encontramos productos disponibles con esa búsqueda.</p>
+      </div>
+    } @else {
+      <div class="productos-grid">
+        @for (inv of productosFiltrados; track inv.id) {
+          <div class="producto-card" [class.agotado]="inv.cantidad <= 0">
+            <div class="producto-info">
+              <h3 class="producto-nombre">{{ inv.producto_nombre }}</h3>
+              <p class="producto-precio">$ {{ inv.producto_precio | number }}</p>
+              @if (inv.cantidad <= 0) {
+                <span class="badge-agotado">Agotado</span>
+              }
+            </div>
+            <button class="btn-agregar" (click)="agregarAlCarrito(inv)" [disabled]="inv.cantidad <= 0">
+              <span>+</span> {{ inv.cantidad > 0 ? 'Agregar' : 'Sin Stock' }}
+            </button>
+          </div>
+        }
+      </div>
+    }
+  }
+</section>
+
+<!-- ============================
+     CARRITO FLOTANTE
+============================= -->
+@if (carrito.length > 0) {
+  <div class="carrito-flotante" [class.open]="carritoAbierto">
+    
+    <!-- Botón / Header del carrito flotante -->
+    <div class="carrito-toggle" (click)="toggleCarrito()">
+      <div class="carrito-resumen">
+        <span class="carrito-icon">🛒</span>
+        <span class="carrito-badge">{{ cantidadItems }}</span>
+        <span class="carrito-texto">Ver tu pedido simulado</span>
+      </div>
+      <div class="carrito-total-resumen">$ {{ totalCarrito | number }}</div>
+    </div>
+
+    <!-- Contenido del carrito -->
+    <div class="carrito-contenido">
+      <div class="carrito-header">
+        <h3>Tu Selección</h3>
+        <button class="btn-cerrar-carrito" (click)="toggleCarrito()">✕</button>
+      </div>
+      
+      <div class="carrito-items">
+        @for (item of carrito; track item.inventario.id; let i = $index) {
+          <div class="carrito-item">
+            <div class="item-detalles">
+              <span class="item-nombre">{{ item.inventario.producto_nombre }}</span>
+              <span class="item-precio-unitario">$ {{ item.inventario.producto_precio | number }} c/u</span>
+            </div>
+            
+            <div class="item-controles">
+              <button class="btn-qty" (click)="decrementarItem(i)">-</button>
+              <span class="item-qty">{{ item.cantidad }}</span>
+              <button class="btn-qty" (click)="incrementarItem(i)" [disabled]="item.cantidad >= item.inventario.cantidad">+</button>
+            </div>
+            
+            <div class="item-subtotal">
+              $ {{ item.subtotal | number }}
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="carrito-footer">
+        <div class="total-row">
+          <span>Total estimado</span>
+          <span class="total-amount">$ {{ totalCarrito | number }}</span>
+        </div>
+        <p class="nota-carrito">* Esto es una simulación. Pide y paga en la caja del local.</p>
+      </div>
+    </div>
+  </div>
+}

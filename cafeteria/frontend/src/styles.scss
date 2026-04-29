@@ -1,0 +1,106 @@
+@use '@angular/material' as mat;
+@import 'leaflet/dist/leaflet.css';
+
+@include mat.core();
+
+$primary: mat.define-palette(mat.$brown-palette, 700);
+$accent:  mat.define-palette(mat.$orange-palette, 600);
+$warn:    mat.define-palette(mat.$red-palette);
+
+$theme: mat.define-light-theme((
+  color: (primary: $primary, accent: $accent, warn: $warn),
+  typography: mat.define-typography-config(),
+  density: 0,
+));
+
+@include mat.all-component-themes($theme);
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Roboto, sans-serif;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.page-container {
+  padding: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  h1 { font-size: 1.6rem; font-weight: 500; color: #4e342e; }
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.1);
+  margin-bottom: 16px;
+}
+
+.chip-ok    { background: #e8f5e9 !important; color: #2e7d32 !important; }
+.chip-bajo  { background: #fff8e1 !important; color: #f57f17 !important; }
+.chip-agotado { background: #ffebee !important; color: #c62828 !important; }
+
+.mat-column-acciones { width: 120px; text-align: center; }
+
+.full-width { width: 100%; }
+
+mat-form-field { width: 100%; }
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  mat-form-field { flex: 1; min-width: 200px; }
+}
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.1);
+  text-align: center;
+  .stat-value { font-size: 2rem; font-weight: 700; color: #4e342e; }
+  .stat-label { font-size: .85rem; color: #666; margin-top: 4px; }
+}
+
+.alert-banner {
+  background: #fff3e0;
+  border-left: 4px solid #ff9800;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e65100;
+  font-weight: 500;
+}
+
+.actions-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.spacer { flex: 1; }
+
+snack-bar-container.success { --mdc-snackbar-container-color: #2e7d32; }
+snack-bar-container.error   { --mdc-snackbar-container-color: #c62828; }

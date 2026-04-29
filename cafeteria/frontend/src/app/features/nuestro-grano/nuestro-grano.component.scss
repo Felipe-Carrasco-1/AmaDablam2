@@ -1,0 +1,404 @@
+/* ============================
+   VARIABLES Y RESET GLOBAL
+============================= */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+:host {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  --color-gold: #C29B57;
+  --color-gold-light: #D4AF70;
+  --color-dark: #0A0704;
+  --color-dark-mid: #150F07;
+  --color-dark-panel: #1A1208;
+  --color-text-light: #F5EDD6;
+  --color-text-muted: #9A8A72;
+  --color-white: #FFFFFF;
+  background-color: var(--color-dark);
+  color: var(--color-text-light);
+  min-height: 100vh;
+}
+
+/* ============================
+   NAVBAR (Copia del Landing)
+============================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2.5rem;
+  background: rgba(10, 7, 4, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(194, 155, 87, 0.15);
+}
+
+.navbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: 0.5px;
+}
+
+.hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-white);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.navbar-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  cursor: pointer;
+
+  &:hover,
+  &.active {
+    color: var(--color-gold);
+  }
+}
+
+.btn-login-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--color-gold);
+    color: var(--color-dark);
+  }
+}
+
+.login-icon {
+  font-size: 0.7rem;
+}
+
+/* ============================
+   HEADER SECTION
+============================= */
+.header-section {
+  padding: 10rem 2rem 5rem;
+  text-align: center;
+  background: radial-gradient(ellipse at top, rgba(30, 20, 10, 0.5) 0%, transparent 60%);
+}
+
+.tagline {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-white);
+  margin-bottom: 1rem;
+}
+
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: var(--color-white);
+  margin: 0 0 1.5rem;
+  
+  .accent {
+    color: var(--color-gold);
+  }
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--color-text-light);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ============================
+   NIVELES DE TOSTADO
+============================= */
+.tostado-section {
+  padding: 4rem 2rem;
+  background-color: var(--color-dark-mid);
+}
+
+.section-intro {
+  text-align: left;
+  max-width: 1100px;
+  margin: 0 auto 3rem;
+  padding-left: 1rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-white);
+  margin: 0 0 0.5rem;
+  
+  .accent {
+    color: var(--color-gold);
+  }
+}
+
+.section-desc {
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+}
+
+.cards-container {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.tostado-card {
+  background: var(--color-dark-panel);
+  border: 1px solid rgba(194, 155, 87, 0.2);
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  width: 320px;
+  text-align: center;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &:hover {
+    border-color: var(--color-gold);
+    box-shadow: 0 10px 40px rgba(194, 155, 87, 0.1);
+    transform: translateY(-5px);
+  }
+}
+
+.card-icon {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-white);
+  margin: 0 0 1rem;
+}
+
+.card-text {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  flex-grow: 1;
+}
+
+.card-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  color: var(--color-dark);
+}
+
+.badge-ligero { background-color: var(--color-gold-light); }
+.badge-medio { background-color: var(--color-gold); }
+.badge-oscuro { background-color: #B58641; } /* Un dorado un poco más oscuro */
+
+/* ============================
+   SELECCIÓN DE ORIGEN
+============================= */
+.origen-section {
+  padding: 6rem 2rem;
+  background-color: var(--color-dark);
+}
+
+.origen-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.origen-text {
+  padding-right: 2rem;
+}
+
+.origen-desc {
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+  line-height: 1.8;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.badges-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.badge-pill {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-text-light);
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.origen-image {
+  border-radius: 12px;
+  overflow: hidden;
+  height: 400px;
+}
+
+.img-placeholder-origen {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #2d1a08 0%, #1a0e04 50%, #3d2510 100%);
+  /* Para usar imagen real: background-image: url('/assets/images/origen-cafe.jpg'); background-size: cover; background-position: center; */
+  position: relative;
+}
+
+.img-placeholder-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(10,7,4,0.3) 0%, transparent 100%);
+}
+
+/* ============================
+   CALL TO ACTION (CTA)
+============================= */
+.cta-section {
+  padding: 4rem 2rem 8rem;
+  background-color: var(--color-dark);
+  display: flex;
+  justify-content: center;
+}
+
+.cta-card {
+  background: var(--color-dark-mid);
+  border: 1px solid rgba(194, 155, 87, 0.15);
+  border-radius: 16px;
+  padding: 4rem 2rem;
+  text-align: center;
+  max-width: 800px;
+  width: 100%;
+}
+
+.cta-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: var(--color-white);
+  margin: 0 0 1rem;
+}
+
+.cta-desc {
+  font-size: 1rem;
+  color: var(--color-text-light);
+  margin-bottom: 2.5rem;
+}
+
+.btn-cta {
+  background: var(--color-gold);
+  color: var(--color-dark);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 1rem 2.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--color-gold-light);
+    transform: translateY(-2px);
+  }
+}
+
+/* ============================
+   RESPONSIVE
+============================= */
+@media (max-width: 900px) {
+  .origen-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .origen-text {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .hamburger-btn {
+    display: block;
+  }
+
+  .navbar-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(10, 7, 4, 0.98);
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(194, 155, 87, 0.15);
+    
+    &.open {
+      display: flex;
+    }
+  }
+  .navbar {
+    padding: 1rem 1.5rem;
+  }
+  .header-section {
+    padding-top: 8rem;
+  }
+  .cards-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .tostado-card {
+    width: 100%;
+    max-width: 400px;
+  }
+}

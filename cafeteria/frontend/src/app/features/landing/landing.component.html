@@ -1,0 +1,158 @@
+<!-- ============================
+     NAVBAR
+============================= -->
+<nav class="navbar">
+  <div class="navbar-brand">Ama Dablam</div>
+
+  <button class="hamburger-btn" (click)="toggleMenu()">☰</button>
+
+  <ul class="navbar-links" [class.open]="isMenuOpen">
+    <li><a href="javascript:void(0)" (click)="scrollToSection('origen')" class="nav-link active">EL ORIGEN</a></li>
+    <li><a routerLink="/nuestro-grano" class="nav-link">NUESTRO GRANO</a></li>
+    <li><a routerLink="/tienda" class="nav-link">TIENDA</a></li>
+    <li><a routerLink="/contacto" class="nav-link">CONTACTO</a></li>
+  </ul>
+
+  <button class="btn-login-nav" id="btn-ir-login" (click)="goToLogin()">
+    <span class="login-icon">&#9673;</span>
+    {{ isLoggedIn ? usuarioNombre : 'Iniciar Sesión' }}
+  </button>
+</nav>
+
+<!-- ============================
+     HERO SECTION
+============================= -->
+<section class="hero" id="origen">
+  <div class="hero-overlay"></div>
+  <!-- Imagen de placeholder - reemplazar con imagen real -->
+  <div class="hero-bg-placeholder"></div>
+
+  <div class="hero-content">
+    <p class="hero-tagline">TOSTADO LOCAL &bull; CALIDAD GLOBAL</p>
+    <h1 class="hero-title">
+      El Arte de<br>
+      <span class="hero-title-accent">Tostar Café</span>
+    </h1>
+    <p class="hero-description">
+      Descubre sabores únicos en cada taza, procesados artesanalmente en<br>
+      el corazón del Maule.
+    </p>
+    <button class="btn-hero" routerLink="/tienda">
+      EXPLORAR CATÁLOGO
+    </button>
+  </div>
+</section>
+
+<!-- ============================
+     ESPECIALIDADES SECTION
+============================= -->
+<section class="section-especialidades" id="especialidades">
+  <div class="especialidades-header">
+    <h2 class="section-title">Nuestras <span class="accent">Especialidades</span></h2>
+  </div>
+
+  <div class="especialidades-content" id="grano">
+    <!-- Imagen placeholder - lado izquierdo -->
+    <div class="especialidades-image">
+      <div class="img-placeholder-cafe">
+        <div class="img-placeholder-overlay"></div>
+        <div class="img-placeholder-icon">☕</div>
+      </div>
+    </div>
+
+    <!-- Texto - lado derecho -->
+    <div class="especialidades-text">
+      <p class="text-tag">CALIDAD SIN COMPROMISOS</p>
+      <h2 class="especialidades-title">La Experiencia</h2>
+      <h2 class="especialidades-title-accent">Ama Dablam</h2>
+
+      <p class="especialidades-desc">
+        En Ama Dablam Coffee, cada <strong>grano cuenta una historia</strong>. Desde la selección
+        manual en origen hasta nuestro tostado cuidadoso, buscamos resaltar las notas únicas
+        que hacen de cada taza un momento especial.
+      </p>
+
+      <ul class="beneficios-list">
+        <li><span class="icon-benefit">✨</span> Granos de Especialidad</li>
+        <li><span class="icon-benefit">🔥</span> Tostado en Lotes Pequeños</li>
+        <li><span class="icon-benefit">📍</span> Frescura Local Garantizada</li>
+      </ul>
+
+      <a routerLink="/nuestro-grano" class="link-conocer">
+        CONOCE NUESTROS GRANOS &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     LO MÁS PEDIDO SECTION
+============================= -->
+<section class="section-popular" id="tienda">
+  <h2 class="section-title-dark">Lo Más <span class="accent">Pedido</span></h2>
+  <p class="section-subtitle">Los favoritos de nuestra comunidad</p>
+
+  <div class="popular-cards-row">
+    <div class="popular-card">
+      <div class="card-img-placeholder">☕</div>
+      <h3 class="card-name">Espresso</h3>
+      <p class="card-desc">Intenso y concentrado, perfecto para comenzar el día.</p>
+    </div>
+    <div class="popular-card">
+      <div class="card-img-placeholder">🥛</div>
+      <h3 class="card-name">Latte</h3>
+      <p class="card-desc">Suave y cremoso, el equilibrio perfecto entre café y leche.</p>
+    </div>
+    <div class="popular-card">
+      <div class="card-img-placeholder">💧</div>
+      <h3 class="card-name">Pour Over</h3>
+      <p class="card-desc">Filtrado artesanal que resalta las notas florales y frutales.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     FOOTER
+============================= -->
+<footer class="footer" id="contacto">
+  <div class="footer-grid">
+    <!-- Marca -->
+    <div class="footer-brand-col">
+      <h3 class="footer-brand">Ama Dablam</h3>
+      <p class="footer-slogan">Tostamos sueños y despertamos sentidos.<br>Tu cafetería de especialidad en Linares.</p>
+      <div class="footer-socials">
+        <a href="javascript:void(0)" class="social-icon" title="Facebook">&#x1F4BB;</a>
+        <a href="javascript:void(0)" class="social-icon" title="Instagram">&#x1F5BC;</a>
+        <a href="javascript:void(0)" class="social-icon" title="Twitter">&#x1F4F1;</a>
+      </div>
+    </div>
+
+    <!-- Navegación -->
+    <div class="footer-nav-col">
+      <h4 class="footer-col-title">Navegación</h4>
+      <ul class="footer-links">
+        <li><a href="javascript:void(0)" (click)="scrollToSection('origen')">Inicio</a></li>
+        <li><a href="javascript:void(0)" (click)="scrollToSection('tienda')">Tienda Online</a></li>
+        <li><a href="javascript:void(0)">Suscripciones</a></li>
+        <li><a href="javascript:void(0)" (click)="scrollToSection('contacto')">Contacto</a></li>
+      </ul>
+    </div>
+
+    <!-- Contacto -->
+    <div class="footer-contact-col">
+      <h4 class="footer-col-title">Contacto</h4>
+      <ul class="footer-contact-list">
+        <li>📍 Linares, Región del Maule</li>
+        <li>📞 +56 9 9873 2652</li>
+        <li><a href="mailto:hola.amadablam@gmail.com" class="footer-email">hola.amadablam&#64;gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 Ama Dablam Coffee. Todos los derechos reservados.</p>
+    <button class="btn-login-footer" id="btn-login-footer" (click)="goToLogin()">
+      Acceso al Sistema &rarr;
+    </button>
+  </div>
+</footer>

@@ -1,0 +1,137 @@
+<!-- ============================
+     NAVBAR
+============================= -->
+<nav class="navbar">
+  <div class="navbar-brand" style="cursor: pointer;" (click)="goToHome()">Ama Dablam</div>
+
+  <button class="hamburger-btn" (click)="toggleMenu()">☰</button>
+
+  <ul class="navbar-links" [class.open]="isMenuOpen">
+    <li><a routerLink="/" class="nav-link">EL ORIGEN</a></li>
+    <li><a routerLink="/nuestro-grano" class="nav-link">NUESTRO GRANO</a></li>
+    <li><a routerLink="/tienda" class="nav-link">TIENDA</a></li>
+    <li><a routerLink="/contacto" class="nav-link active">CONTACTO</a></li>
+  </ul>
+
+  <button class="btn-login-nav" id="btn-ir-login" (click)="goToLogin()">
+    <span class="login-icon">&#9673;</span>
+    {{ isLoggedIn ? usuarioNombre : 'Iniciar Sesión' }}
+  </button>
+</nav>
+
+<!-- ============================
+     HERO SECTION
+============================= -->
+<header class="hero-contacto">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="tagline">C O N T Á C T A N O S</p>
+    <h1 class="page-title">¿Hablamos de <span class="accent">Café?</span></h1>
+    <p class="subtitle">Ya sea para una consulta, un pedido especial o simplemente para saludarnos, estamos a un mensaje de distancia.</p>
+  </div>
+</header>
+
+<!-- ============================
+     CONTENT SPLIT SECTION
+============================= -->
+<section class="contacto-section">
+  <div class="contacto-grid">
+    
+    <!-- LEFT: FORMULARIO -->
+    <div class="form-container">
+      <h2 class="form-title">Envíanos un <span class="accent">Mensaje</span></h2>
+      
+      <form class="contact-form" (ngSubmit)="enviarMensaje()">
+        <div class="form-group">
+          <label>TU NOMBRE</label>
+          <input type="text" name="nombre" [(ngModel)]="formData.nombre" placeholder="Ej: Nicolas Fuentes" required>
+        </div>
+        
+        <div class="form-group">
+          <label>CORREO ELECTRÓNICO</label>
+          <input type="email" name="email" [(ngModel)]="formData.email" placeholder="tu@email.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label>¿CÓMO PODEMOS AYUDARTE?</label>
+          <textarea name="mensaje" [(ngModel)]="formData.mensaje" rows="4" placeholder="Cuéntanos más..." required></textarea>
+        </div>
+        
+        <button type="submit" class="btn-submit" [disabled]="enviando || !formData.nombre || !formData.email || !formData.mensaje">
+          {{ enviando ? 'ENVIANDO...' : 'ENVIAR MENSAJE' }}
+        </button>
+
+        @if (mensajeExito) {
+          <div class="success-message">
+            ¡Mensaje enviado correctamente! Nos pondremos en contacto pronto.
+          </div>
+        }
+      </form>
+    </div>
+
+    <!-- RIGHT: INFO Y SUCURSALES -->
+    <div class="info-container">
+      
+      <!-- Nuestras Casas -->
+      <div class="info-block">
+        <h2 class="info-title">Nuestras <span class="accent">Casas</span></h2>
+        
+        <div class="casas-list">
+          @for (sucursal of sucursales; track sucursal.id) {
+            <div class="casa-item">
+              <div class="casa-icon">📍</div>
+              <div class="casa-details">
+                <h4 class="casa-nombre">{{ sucursal.nombre }}</h4>
+                <p class="casa-direccion">{{ sucursal.direccion }}</p>
+              </div>
+            </div>
+          }
+          @if (sucursales.length === 0) {
+            <p style="color: #9A8A72; font-size: 0.9rem;">Cargando ubicaciones...</p>
+          }
+        </div>
+      </div>
+
+      <!-- Habla con un Experto -->
+      <div class="info-block mt-4">
+        <h2 class="info-title">Habla con un <span class="accent">Experto</span></h2>
+        
+        <ul class="contact-direct">
+          <li>
+            <span class="icon">📞</span>
+            <span>+56 9 9873 2652</span>
+          </li>
+          <li>
+            <span class="icon">✉️</span>
+            <span style="color: #C29B57;">hola.amadablam&#64;gmail.com</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Horarios Box -->
+      <div class="horarios-box">
+        <h4>HORARIOS DE TOSTADO</h4>
+        <p>Lunes a Viernes: 08:30 - 20:00</p>
+        <p>Sábados: 10:00 - 18:00</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     MAP SECTION
+============================= -->
+<section class="mapa-section">
+  <div class="map-header">
+    <h2 class="map-title">Encuéntranos en el <span class="accent">Mapa</span></h2>
+  </div>
+  <div id="sucursales-map" class="map-container"></div>
+</section>
+
+<!-- ============================
+     FOOTER SIMPLE
+============================= -->
+<footer class="footer">
+  <p>&copy; 2026 Ama Dablam Coffee Roasters. Todos los derechos reservados.</p>
+</footer>

@@ -1,0 +1,478 @@
+/* ============================
+   VARIABLES Y RESET GLOBAL
+============================= */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:host {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  --color-gold: #C29B57;
+  --color-gold-hover: #b08a4a;
+  --color-dark: #0A0704;
+  --color-dark-mid: #150F07;
+  --color-dark-panel: #1A1208;
+  --color-dark-input: #23190f;
+  --color-text-light: #F5EDD6;
+  --color-text-muted: #9A8A72;
+  --color-white: #FFFFFF;
+  background-color: var(--color-dark);
+  color: var(--color-text-light);
+  min-height: 100vh;
+}
+
+/* ============================
+   NAVBAR
+ ============================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2.5rem;
+  background: rgba(10, 7, 4, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(194, 155, 87, 0.15);
+}
+
+.navbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-white);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.navbar-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  cursor: pointer;
+
+  &:hover,
+  &.active {
+    color: var(--color-gold);
+  }
+}
+
+.btn-login-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--color-gold);
+    color: var(--color-dark);
+  }
+}
+
+.login-icon {
+  font-size: 0.7rem;
+}
+
+@media (max-width: 768px) {
+  .hamburger-btn {
+    display: block;
+  }
+
+  .navbar-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(10, 7, 4, 0.98);
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(194, 155, 87, 0.15);
+    
+    &.open {
+      display: flex;
+    }
+  }
+  .navbar { padding: 1rem 1.5rem; }
+}
+
+/* ============================
+   HERO SECTION
+============================= */
+.hero-contacto {
+  position: relative;
+  height: 60vh;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  /* La imagen de fondo la simularemos con un gradiente oscuro estilo barista */
+  background: linear-gradient(rgba(10, 7, 4, 0.7), rgba(10, 7, 4, 0.9)), 
+              url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to bottom, transparent 50%, var(--color-dark) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 800px;
+  padding: 0 2rem;
+  transform: translateY(20px);
+}
+
+.tagline {
+  color: var(--color-gold);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 1rem;
+}
+
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: var(--color-white);
+  margin: 0 0 1rem;
+  
+  .accent {
+    color: var(--color-gold);
+  }
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--color-text-light);
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+/* ============================
+   CONTENT SPLIT SECTION
+============================= */
+.contacto-section {
+  padding: 0 2rem 5rem;
+  background: var(--color-dark);
+  margin-top: -30px; /* Sube un poco para superponerse al hero suavemente */
+  position: relative;
+  z-index: 11;
+}
+
+.contacto-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 4rem;
+}
+
+@media (max-width: 850px) {
+  .contacto-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+/* FORMULARIO (LEFT) */
+.form-container {
+  background: var(--color-dark-panel);
+  border-radius: 16px;
+  padding: 3rem;
+  border: 1px solid rgba(194, 155, 87, 0.1);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.form-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--color-white);
+  margin-top: 0;
+  margin-bottom: 2rem;
+
+  .accent {
+    color: var(--color-gold);
+  }
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    letter-spacing: 1px;
+  }
+
+  input, textarea {
+    background: var(--color-dark-input);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    color: var(--color-white);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+
+    &:focus {
+      outline: none;
+      border-color: rgba(194, 155, 87, 0.5);
+      background: rgba(35, 25, 15, 0.8);
+    }
+
+    &::placeholder {
+      color: rgba(154, 138, 114, 0.4);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+}
+
+.btn-submit {
+  background: var(--color-gold);
+  color: var(--color-dark);
+  border: none;
+  border-radius: 8px;
+  padding: 1.2rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+
+  &:hover:not(:disabled) {
+    background: var(--color-gold-hover);
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+.success-message {
+  background: rgba(46, 125, 50, 0.1);
+  border: 1px solid #2e7d32;
+  color: #81c784;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+/* INFO & SUCURSALES (RIGHT) */
+.info-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-top: 1rem;
+}
+
+.info-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--color-white);
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+
+  .accent {
+    color: var(--color-gold);
+  }
+}
+
+.mt-4 { margin-top: 1rem; }
+
+/* Casas List */
+.casas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.casa-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.casa-icon {
+  background: var(--color-gold);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.casa-details {
+  .casa-nombre {
+    margin: 0 0 0.3rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-white);
+  }
+  .casa-direccion {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+  }
+}
+
+/* Contacto Directo */
+.contact-direct {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+
+    .icon {
+      font-size: 1.2rem;
+    }
+  }
+}
+
+/* Horarios Box */
+.horarios-box {
+  background: transparent;
+  border: 1px dashed rgba(194, 155, 87, 0.4);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+
+  h4 {
+    color: var(--color-white);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    margin: 0 0 1rem;
+  }
+
+  p {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+}
+
+/* ============================
+   MAP SECTION
+============================= */
+.mapa-section {
+  padding: 0 2rem 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.map-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.map-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: var(--color-white);
+  margin: 0;
+
+  .accent {
+    color: var(--color-gold);
+  }
+}
+
+.map-container {
+  width: 100%;
+  height: 450px;
+  background: var(--color-dark-panel);
+  border-radius: 16px;
+  border: 1px solid rgba(194, 155, 87, 0.2);
+  overflow: hidden;
+  z-index: 1; /* Para no superponer navbars u otros z-index superiores */
+}
+
+/* Ajustes globales Leaflet dentro del componente */
+::ng-deep .leaflet-popup-content-wrapper,
+::ng-deep .leaflet-popup-tip {
+  background: var(--color-white);
+  color: var(--color-dark);
+}
+
+/* ============================
+   FOOTER
+============================= */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+}

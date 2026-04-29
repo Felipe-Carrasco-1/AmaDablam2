@@ -1,0 +1,111 @@
+<!-- ============================
+     NAVBAR (Shared Style)
+============================= -->
+<nav class="navbar">
+  <div class="navbar-brand" style="cursor: pointer;" (click)="goToHome()">Ama Dablam</div>
+
+  <button class="hamburger-btn" (click)="toggleMenu()">☰</button>
+
+  <ul class="navbar-links" [class.open]="isMenuOpen">
+    <li><a routerLink="/" class="nav-link">EL ORIGEN</a></li>
+    <li><a routerLink="/nuestro-grano" class="nav-link active">NUESTRO GRANO</a></li>
+    <li><a routerLink="/tienda" class="nav-link">TIENDA</a></li>
+    <li><a routerLink="/contacto" class="nav-link">CONTACTO</a></li>
+  </ul>
+
+  <!-- Same hidden/visible login behavior as landing -->
+  <button class="btn-login-nav" id="btn-ir-login" (click)="goToLogin()">
+    <span class="login-icon">&#9673;</span>
+    {{ isLoggedIn ? usuarioNombre : 'Iniciar Sesión' }}
+  </button>
+</nav>
+
+<!-- ============================
+     HEADER SECTION
+============================= -->
+<header class="header-section">
+  <div class="header-content">
+    <p class="tagline">DEL CAMPO A TU TAZA</p>
+    <h1 class="page-title">Nuestro <span class="accent">Grano</span></h1>
+    <p class="subtitle">Conoce el secreto detrás del aroma y sabor inconfundible de Ama Dablam Coffee.</p>
+  </div>
+</header>
+
+<!-- ============================
+     NIVELES DE TOSTADO
+============================= -->
+<section class="tostado-section">
+  <div class="section-intro">
+    <h2 class="section-title">Niveles de <span class="accent">Tostado</span></h2>
+    <p class="section-desc">Cada curva de tostado resalta notas diferentes de nuestro café de especialidad.</p>
+  </div>
+
+  <div class="cards-container">
+    <!-- Tostado Ligero -->
+    <div class="tostado-card">
+      <div class="card-icon">🌞</div>
+      <h3 class="card-title">Tostado Ligero</h3>
+      <p class="card-text">
+        Mantiene la acidez cítrica y notas florales. Ideal para métodos de filtrado como V60.
+      </p>
+      <div class="card-badge badge-ligero">Acidez Alta</div>
+    </div>
+
+    <!-- Tostado Medio -->
+    <div class="tostado-card">
+      <div class="card-icon">🔥</div>
+      <h3 class="card-title">Tostado Medio</h3>
+      <p class="card-text">
+        El equilibrio perfecto. Notas a chocolate y frutos secos. Nuestra firma Ama Dablam.
+      </p>
+      <div class="card-badge badge-medio">Equilibrio</div>
+    </div>
+
+    <!-- Tostado Oscuro -->
+    <div class="tostado-card">
+      <div class="card-icon">🌑</div>
+      <h3 class="card-title">Tostado Oscuro</h3>
+      <p class="card-text">
+        Intensidad pura. Notas ahumadas y a caramelo oscuro. Perfecto para un espresso potente.
+      </p>
+      <div class="card-badge badge-oscuro">Cuerpo Intenso</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     SELECCIÓN DE ORIGEN
+============================= -->
+<section class="origen-section">
+  <div class="origen-grid">
+    <div class="origen-text">
+      <h2 class="section-title">Selección de <span class="accent">Origen</span></h2>
+      <p class="origen-desc">
+        Solo trabajamos con granos cultivados por sobre los 1.200 msnm, asegurando una maduración lenta que concentra azúcares y sabores complejos. Cada lote es probado y aprobado por nuestros baristas expertos antes de llegar a ti.
+      </p>
+      
+      <div class="badges-row">
+        <span class="badge-pill">☕ 100% Arábica</span>
+        <span class="badge-pill">🌱 Cosecha Manual</span>
+        <span class="badge-pill">🤝 Trato Justo</span>
+      </div>
+    </div>
+
+    <div class="origen-image">
+      <div class="img-placeholder-origen">
+        <div class="img-placeholder-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     CALL TO ACTION (CTA)
+============================= -->
+<section class="cta-section">
+  <div class="cta-card">
+    <h2 class="cta-title">¿Listo para probarlo?</h2>
+    <p class="cta-desc">Lleva la experiencia Ama Dablam a tu casa en formato de grano o molido.</p>
+    <button class="btn-cta" routerLink="/tienda">IR A LA TIENDA ONLINE</button>
+  </div>
+</section>

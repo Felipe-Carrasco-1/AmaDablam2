@@ -1,0 +1,26 @@
+# Django
+__pycache__/
+*.py[cod]
+*$py.class
+cafeteria/backend/venv/
+venv/
+db.sqlite3
+db.sqlite3-journal
+.env
+
+# Angular / Node
+cafeteria/frontend/node_modules/
+node_modules/
+cafeteria/frontend/dist/
+dist/
+.angular/
+coverage/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+*.swp
