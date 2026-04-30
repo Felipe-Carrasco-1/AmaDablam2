@@ -4,7 +4,7 @@ export interface Usuario {
   first_name: string;
   last_name: string;
   email: string;
-  rol_nombre: 'ADMIN' | 'CAJERO' | 'STOCK';
+  rol_nombre: 'ADMIN' | 'CAJERO' | 'STOCK' | 'CLIENTE';
   sucursal_id: number | null;
   sucursal_nombre: string | null;
 }
@@ -90,6 +90,8 @@ export interface Venta {
   referencia?: string;
   fecha: string;
   detalles: DetalleVenta[];
+  claim_token?: string;
+  sello_reclamado?: boolean;
 }
 
 export interface AperturaCaja {

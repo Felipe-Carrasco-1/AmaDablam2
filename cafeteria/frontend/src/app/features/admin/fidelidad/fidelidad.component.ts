@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { MatCardModule } from '@angular/material/card';
@@ -11,6 +11,7 @@ import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } 
 import { ZXingScannerModule } from '@zxing/ngx-scanner';
 import { BarcodeFormat } from '@zxing/library';
 import { QRCodeModule } from 'angularx-qrcode';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ApiService } from '../../../core/services/api.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
@@ -19,7 +20,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   standalone: true,
   imports: [CommonModule, MatCardModule, MatButtonModule, MatIconModule, MatTabsModule,
             MatFormFieldModule, MatInputModule, ReactiveFormsModule, FormsModule,
-            ZXingScannerModule, QRCodeModule, MatTableModule],
+            ZXingScannerModule, QRCodeModule, MatTableModule, MatProgressSpinnerModule],
   template: `
     <!-- HEADER -->
     <div class="no-print" style="background:linear-gradient(135deg,#3e2723 0%,#6d4c41 100%);border-radius:20px;padding:32px 40px;margin-bottom:32px;display:flex;align-items:center;gap:20px;">
@@ -200,6 +201,45 @@ import { MatSnackBar } from '@angular/material/snack-bar';
         </div>
       </mat-tab>
 
+      <mat-tab label="✨ Autoservicio (Nuevo)">
+        <div style="padding:32px;max-width:600px;margin:0 auto;text-align:center;">
+          <div style="background:white;border-radius:24px;box-shadow:0 10px 40px rgba(0,0,0,0.1);padding:40px;border:1px solid #e0e0e0;">
+            <h2 style="color:#3e2723;font-weight:700;margin-bottom:10px;">Modo Pantalla para Clientes</h2>
+            <p style="color:#8d6e63;margin-bottom:30px;">Muestra este código en tu tablet o mostrador para que los clientes sumen sellos ellos mismos.</p>
+
+            <div style="background:#faf6f2;padding:30px;border-radius:20px;display:inline-block;border:2px dashed #C29B57;">
+              @if (generandoToken) {
+                <div style="width:200px;height:200px;display:flex;align-items:center;justify-content:center;">
+                  <mat-spinner diameter="40"></mat-spinner>
+                </div>
+              } @else if (tokenAutoservicio) {
+                <qrcode [qrdata]="getClaimUrl(tokenAutoservicio)" [width]="200" [errorCorrectionLevel]="'M'"></qrcode>
+                <div style="margin-top:15px;color:#2e7d32;font-weight:700;font-size:0.9rem;animation:fadeIn 0.5s;">
+                   ✓ Código listo para escanear
+                </div>
+              } @else {
+                <div style="width:200px;height:200px;display:flex;align-items:center;justify-content:center;color:#aaa;">
+                  Haz clic abajo para comenzar
+                </div>
+              }
+            </div>
+
+            <div style="margin-top:30px;">
+              <button mat-raised-button color="primary" 
+                      (click)="generarTokenAutoservicio()"
+                      style="height:50px;padding:0 30px;font-size:1rem;border-radius:25px;background:#4e342e;">
+                <mat-icon>refresh</mat-icon> Generar Siguiente QR
+              </button>
+            </div>
+            
+            <p style="margin-top:20px;font-size:0.8rem;color:#9e9e9e;">
+              Cada código es de un solo uso para mayor seguridad.
+            </p>
+          </div>
+        </div>
+      </mat-tab>
+
+
       <mat-tab label="👤 QR Individual">
         <div style="padding:32px;max-width:600px;margin:0 auto;">
           <div style="background:white;border-radius:20px;box-shadow:0 4px 24px rgba(62,39,35,0.1);overflow:hidden;">
@@ -315,7 +355,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
             </div>
             <div class="pc-right">
               <div class="pc-qr-wrapper">
-                <qrcode [qrdata]="qr" [width]="110" [errorCorrectionLevel]="'M'"></qrcode>
+                <qrcode [qrdata]="getQrUrl(qr)" [width]="100" [errorCorrectionLevel]="'M'"></qrcode>
               </div>
               <div class="pc-scan-text">ESCANEAR EN CAJA</div>
             </div>
@@ -612,7 +652,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
     }
   `]
 })
-export class FidelidadComponent implements OnInit {
+export class FidelidadComponent implements OnInit, OnDestroy {
   allowedFormats = [ BarcodeFormat.QR_CODE ];
   activarForm: FormGroup;
   individualForm: FormGroup;
@@ -645,6 +685,11 @@ export class FidelidadComponent implements OnInit {
   qrIndividual: string = '';
   qrIndividualData: any = null;
   generandoIndividual = false;
+  
+  // Autoservicio
+  tokenAutoservicio: string = '';
+  generandoToken = false;
+  monitoreoInterval: any;
 
   // Directorio
   listaClientes: any[] = [];
@@ -661,6 +706,10 @@ export class FidelidadComponent implements OnInit {
       nombre: ['', Validators.required],
       telefono: ['']
     });
+  }
+
+  ngOnDestroy() {
+    if (this.monitoreoInterval) clearInterval(this.monitoreoInterval);
   }
 
   ngOnInit() {
@@ -699,7 +748,7 @@ export class FidelidadComponent implements OnInit {
     this.api.post('/clientes/', this.individualForm.value).subscribe({
       next: (res: any) => {
         this.qrIndividualData = res;
-        this.qrIndividual = res.id;
+        this.qrIndividual = this.getQrUrl(res.id);
         this.generandoIndividual = false;
         this.snack.open('Tarjeta generada con éxito', '', {duration: 2000});
         this.individualForm.reset();
@@ -721,10 +770,62 @@ export class FidelidadComponent implements OnInit {
     setTimeout(() => window.print(), 100);
   }
 
+  getClaimUrl(token: string): string {
+    return `${window.location.origin}/reclamar-sello?token=${token}`;
+  }
+
+  generarTokenAutoservicio() {
+    this.generandoToken = true;
+    this.api.post<any>('/clientes/generar-token/', {}).subscribe({
+      next: (res) => {
+        this.tokenAutoservicio = res.token;
+        this.generandoToken = false;
+        this.iniciarMonitoreoToken();
+      },
+      error: () => {
+        this.snack.open('Error al generar token', 'Cerrar', {duration: 3000});
+        this.generandoToken = false;
+      }
+    });
+  }
+
+  iniciarMonitoreoToken() {
+    if (this.monitoreoInterval) clearInterval(this.monitoreoInterval);
+    
+    this.monitoreoInterval = setInterval(() => {
+      if (!this.tokenAutoservicio) return;
+      
+      this.api.get(`/clientes/check-token/${this.tokenAutoservicio}/`).subscribe({
+        next: (res: any) => {
+          if (res.usado) {
+            clearInterval(this.monitoreoInterval);
+            this.snack.open('¡Sello reclamado! Generando siguiente...', 'OK', {duration: 2000});
+            setTimeout(() => this.generarTokenAutoservicio(), 2000);
+          }
+        },
+        error: () => clearInterval(this.monitoreoInterval)
+      });
+    }, 3000);
+  }
+
+  getQrUrl(id: string): string {
+    return `${window.location.origin}/tarjeta/${id}`;
+  }
+
   onCodeResult(resultString: string) {
     if (this.clienteEscaneado) return; 
+
+    // Extraer ID si es una URL completa
+    let clienteId = resultString.trim();
+    if (clienteId.includes('/tarjeta/')) {
+      const parts = clienteId.split('/tarjeta/');
+      clienteId = parts[1].split('/')[0].split('?')[0];
+    } else if (clienteId.includes('token=')) {
+      this.snack.open('Este es un QR de reclamo, no una tarjeta de cliente', 'Cerrar', {duration: 3000});
+      return;
+    }
     
-    this.api.get(`/clientes/${resultString}/`).subscribe({
+    this.api.get(`/clientes/${clienteId}/`).subscribe({
       next: (res: any) => {
         this.clienteEscaneado = res;
         

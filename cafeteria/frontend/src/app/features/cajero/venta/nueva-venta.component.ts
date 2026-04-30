@@ -14,6 +14,7 @@ import { ApiService } from '../../../core/services/api.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { Inventario, Categoria, DetalleVenta } from '../../../shared/models/models';
 import { TicketVentaComponent } from '../../../shared/components/ticket-venta/ticket-venta.component';
+import { QRCodeModule } from 'angularx-qrcode';
 
 interface ItemCarrito { inventario: Inventario; cantidad: number; subtotal: number; }
 
@@ -22,7 +23,7 @@ interface ItemCarrito { inventario: Inventario; cantidad: number; subtotal: numb
   standalone: true,
   imports: [CommonModule, FormsModule, MatCardModule, MatButtonModule, MatIconModule,
             MatFormFieldModule, MatInputModule, MatSelectModule, MatSnackBarModule,
-            MatDividerModule, MatChipsModule, TicketVentaComponent],
+            MatDividerModule, MatChipsModule, TicketVentaComponent, QRCodeModule],
   template: `
     <div style="display:grid;grid-template-columns:1fr 380px;gap:20px;height:calc(100vh - 112px)">
 
@@ -170,6 +171,20 @@ interface ItemCarrito { inventario: Inventario; cantidad: number; subtotal: numb
             <button mat-icon-button (click)="ventaReciente = null"><mat-icon>close</mat-icon></button>
           </div>
           <app-ticket-venta [venta]="ventaReciente"></app-ticket-venta>
+          
+          <!-- QR de Fidelidad -->
+          <div style="margin-top:20px;padding:15px;background:#fdf5ee;border:2px dashed #4e342e;border-radius:12px;text-align:center;" class="no-print">
+            <p style="margin:0 0 10px;font-weight:700;color:#4e342e;font-size:0.9rem;">
+              🎁 ¡GANA UN SELLO!
+            </p>
+            <div style="display:flex;justify-content:center;background:white;padding:10px;border-radius:8px;display:inline-block;">
+              <qrcode [qrdata]="getClaimUrl(ventaReciente.claim_token)" [width]="160" [errorCorrectionLevel]="'M'"></qrcode>
+            </div>
+            <p style="margin:10px 0 0;font-size:0.75rem;color:#8d6e63;">
+              Escanea con tu celular para acumular puntos
+            </p>
+          </div>
+
           <div style="margin-top:20px;display:flex;gap:10px" class="no-print">
             <button mat-raised-button color="primary" style="flex:1" (click)="imprimir()">
               <mat-icon>print</mat-icon> Imprimir
@@ -364,5 +379,10 @@ export class NuevaVentaComponent implements OnInit {
       popup.print();
       popup.close();
     };
+  }
+
+  getClaimUrl(token: string): string {
+    const base = window.location.origin;
+    return `${base}/reclamar-sello?token=${token}`;
   }
 }

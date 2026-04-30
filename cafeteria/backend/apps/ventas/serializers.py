@@ -27,8 +27,9 @@ class VentaSerializer(serializers.ModelSerializer):
         model = Venta
         fields = ['id', 'sucursal', 'sucursal_nombre', 'cajero', 'cajero_nombre',
                   'caja', 'estado', 'metodo_pago', 'total', 'monto_recibido',
-                  'vuelto', 'nota', 'referencia', 'fecha', 'detalles']
-        read_only_fields = ['cajero', 'total', 'vuelto', 'fecha']
+                  'vuelto', 'nota', 'referencia', 'fecha', 'detalles', 
+                  'claim_token', 'sello_reclamado']
+        read_only_fields = ['cajero', 'total', 'vuelto', 'fecha', 'claim_token', 'sello_reclamado']
 
 
 class CrearVentaSerializer(serializers.Serializer):

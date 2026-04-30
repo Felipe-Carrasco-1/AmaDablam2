@@ -6,7 +6,13 @@ class Rol(models.Model):
     ADMIN = 'ADMIN'
     CAJERO = 'CAJERO'
     STOCK = 'STOCK'
-    OPCIONES = [(ADMIN, 'Administrador'), (CAJERO, 'Cajero'), (STOCK, 'Control de Stock')]
+    CLIENTE = 'CLIENTE'
+    OPCIONES = [
+        (ADMIN, 'Administrador'),
+        (CAJERO, 'Cajero'),
+        (STOCK, 'Control de Stock'),
+        (CLIENTE, 'Cliente')
+    ]
 
     nombre = models.CharField(max_length=20, choices=OPCIONES, unique=True)
 

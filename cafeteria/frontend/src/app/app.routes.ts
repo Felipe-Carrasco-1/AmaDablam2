@@ -45,5 +45,13 @@ export const routes: Routes = [
     canActivate: [roleGuard(['STOCK', 'ADMIN'])],
     loadChildren: () => import('./features/stock/stock.routes').then(m => m.stockRoutes)
   },
+  {
+    path: 'reclamar-sello',
+    loadComponent: () => import('./features/fidelidad/reclamar-sello.component').then(m => m.ReclamarSelloComponent)
+  },
+  {
+    path: 'tarjeta/:id',
+    loadComponent: () => import('./features/fidelidad/perfil-cliente.component').then(m => m.PerfilClienteComponent)
+  },
   { path: '**', redirectTo: '' }
 ];

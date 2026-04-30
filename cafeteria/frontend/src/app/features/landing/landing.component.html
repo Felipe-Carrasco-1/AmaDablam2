@@ -10,6 +10,9 @@
     <li><a href="javascript:void(0)" (click)="scrollToSection('origen')" class="nav-link active">EL ORIGEN</a></li>
     <li><a routerLink="/nuestro-grano" class="nav-link">NUESTRO GRANO</a></li>
     <li><a routerLink="/tienda" class="nav-link">TIENDA</a></li>
+    @if (clienteFidelidad) {
+      <li><a [routerLink]="['/tarjeta', clienteFidelidad.id]" class="nav-link" style="color: #C29B57; font-weight: 700;">VER MIS SELLOS ({{ clienteFidelidad.sellos }}/7)</a></li>
+    }
     <li><a routerLink="/contacto" class="nav-link">CONTACTO</a></li>
   </ul>
 

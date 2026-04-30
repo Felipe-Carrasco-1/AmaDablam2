@@ -1,6 +1,7 @@
 from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.permissions import AllowAny
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import OrderingFilter
 from .models import Venta
@@ -71,3 +72,44 @@ class AnularVentaView(APIView):
             return Response(VentaSerializer(venta).data)
         except Venta.DoesNotExist:
             return Response({'detail': 'No encontrada'}, status=status.HTTP_404_NOT_FOUND)
+from apps.clientes.models import Cliente
+
+class ReclamarSelloView(APIView):
+    permission_classes = [AllowAny]
+    def post(self, request):
+        token = request.data.get('token')
+        cliente_id = request.data.get('cliente_id')
+        
+        if not token or not cliente_id:
+            return Response({'detail': 'Token y Cliente ID requeridos'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        try:
+            venta = Venta.objects.get(claim_token=token)
+            
+            if venta.sello_reclamado:
+                return Response({'detail': 'Este sello ya fue reclamado'}, status=status.HTTP_400_BAD_REQUEST)
+            
+            try:
+                cliente = Cliente.objects.get(id=cliente_id)
+            except Cliente.DoesNotExist:
+                return Response({'detail': 'Cliente no encontrado'}, status=status.HTTP_404_NOT_FOUND)
+            
+            # Sumar sello
+            if cliente.sellos < 7:
+                cliente.sellos += 1
+                cliente.save()
+            
+            venta.sello_reclamado = True
+            venta.save()
+            
+            return Response({
+                'detail': '¡Sello reclamado con éxito!',
+                'cliente_nombre': cliente.nombre,
+                'sellos_actuales': cliente.sellos,
+                'proximo_gratis': cliente.sellos >= 7
+            })
+            
+        except Venta.DoesNotExist:
+            return Response({'detail': 'Token de venta inválido'}, status=status.HTTP_404_NOT_FOUND)
+        except Exception as e:
+            return Response({'detail': str(e)}, status=status.HTTP_400_BAD_REQUEST)

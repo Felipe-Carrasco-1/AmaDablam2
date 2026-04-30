@@ -36,6 +36,10 @@
   background: rgba(10, 7, 4, 0.95);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(194, 155, 87, 0.15);
+
+  @media print {
+    display: none !important;
+  }
 }
 
 .navbar-brand {

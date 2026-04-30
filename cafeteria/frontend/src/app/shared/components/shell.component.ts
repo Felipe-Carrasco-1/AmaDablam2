@@ -108,6 +108,13 @@ export interface NavItem {
     .spacer { flex: 1; }
     .sucursal-badge { font-size: .85rem; background: rgba(255,255,255,.15); padding: 4px 10px; border-radius: 12px; }
     .badge { background: #ff9800; color: white; border-radius: 10px; padding: 2px 7px; font-size: .75rem; margin-left: auto; }
+
+    @media print {
+      .sidenav, .toolbar { display: none !important; }
+      .main-content { margin: 0 !important; padding: 0 !important; background: white !important; }
+      .content-area { padding: 0 !important; }
+      mat-sidenav-container { height: auto !important; }
+    }
   `]
 })
 export class ShellComponent implements OnInit {

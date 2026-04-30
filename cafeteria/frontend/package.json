@@ -20,7 +20,6 @@
     "@angular/platform-browser-dynamic": "^17.3.0",
     "@angular/router": "^17.3.0",
     "@zxing/browser": "^0.1.5",
-    "@zxing/library": "^0.20.0",
     "@zxing/ngx-scanner": "^17.0.0",
     "angularx-qrcode": "^17.0.1",
     "leaflet": "^1.9.4",
