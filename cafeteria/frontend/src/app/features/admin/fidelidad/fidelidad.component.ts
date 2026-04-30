@@ -207,7 +207,15 @@ import { MatSnackBar } from '@angular/material/snack-bar';
             <h2 style="color:#3e2723;font-weight:700;margin-bottom:10px;">Modo Pantalla para Clientes</h2>
             <p style="color:#8d6e63;margin-bottom:30px;">Muestra este código en tu tablet o mostrador para que los clientes sumen sellos ellos mismos.</p>
 
-            <div style="background:#faf6f2;padding:30px;border-radius:20px;display:inline-block;border:2px dashed #C29B57;">
+            <div style="position:relative; background:#faf6f2;padding:30px;border-radius:20px;display:inline-block;border:2px dashed #C29B57;overflow:hidden;min-width:200px;min-height:200px;">
+              @if (qrReclamadoExito) {
+                <div style="position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(232,245,233,0.95);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;animation:fadeIn 0.3s;">
+                  <mat-icon style="color:#2e7d32;font-size:64px;width:64px;height:64px;margin-bottom:16px;">check_circle</mat-icon>
+                  <span style="color:#2e7d32;font-weight:800;font-size:1.4rem;">¡Sello Reclamado!</span>
+                  <span style="color:#388e3c;font-size:0.9rem;margin-top:8px;">Siguiente en 5s...</span>
+                </div>
+              }
+
               @if (generandoToken) {
                 <div style="width:200px;height:200px;display:flex;align-items:center;justify-content:center;">
                   <mat-spinner diameter="40"></mat-spinner>
@@ -690,6 +698,7 @@ export class FidelidadComponent implements OnInit, OnDestroy {
   tokenAutoservicio: string = '';
   generandoToken = false;
   monitoreoInterval: any;
+  qrReclamadoExito = false;
 
   // Directorio
   listaClientes: any[] = [];
@@ -775,6 +784,7 @@ export class FidelidadComponent implements OnInit, OnDestroy {
   }
 
   generarTokenAutoservicio() {
+    this.qrReclamadoExito = false;
     this.generandoToken = true;
     this.api.post<any>('/clientes/generar-token/', {}).subscribe({
       next: (res) => {
@@ -799,8 +809,11 @@ export class FidelidadComponent implements OnInit, OnDestroy {
         next: (res: any) => {
           if (res.usado) {
             clearInterval(this.monitoreoInterval);
-            this.snack.open('¡Sello reclamado! Generando siguiente...', 'OK', {duration: 2000});
-            setTimeout(() => this.generarTokenAutoservicio(), 2000);
+            this.qrReclamadoExito = true;
+            setTimeout(() => {
+              this.qrReclamadoExito = false;
+              this.generarTokenAutoservicio();
+            }, 5000);
           }
         },
         error: () => clearInterval(this.monitoreoInterval)

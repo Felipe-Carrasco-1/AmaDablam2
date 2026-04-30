@@ -52,7 +52,7 @@ class ReclamarSelloStandaloneView(APIView):
                 return Response({'detail': f'La tarjeta escaneada ({cliente_id}) no existe'}, status=status.HTTP_404_NOT_FOUND)
 
             # --- NUEVO: Límite de 30 minutos ---
-            hace_30_minutos = timezone.now() - timedelta(minutes=30)
+            hace_30_minutos = timezone.now() - timedelta(minutes=1)
             sello_reciente = SelloToken.objects.filter(
                 cliente=cliente, 
                 usado=True, 
